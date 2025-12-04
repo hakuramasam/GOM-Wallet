@@ -23,6 +23,7 @@ export const NATIVE_GAS_TOKENS = [
   { id: 'matic', name: 'MATIC (Gas)', chain: 'polygon', symbol: 'MATIC' },
   { id: 'avax', name: 'AVAX (Gas)', chain: 'avalanche', symbol: 'AVAX' },
   { id: 'bnb', name: 'BNB (Gas)', chain: 'bnb_chain', symbol: 'BNB' },
+  { id: 'monad', name: 'MON (Monad Gas)', chain: 'monad', symbol: '$MON' },
   { id: 'base', name: 'ETH (Base Gas)', chain: 'base', symbol: 'ETH' },
 ];
 
