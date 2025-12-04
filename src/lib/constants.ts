@@ -10,20 +10,20 @@ export const EVM_CHAINS = [
 ];
 
 export const ERC20_TOKENS = [
-  { id: 'eth', name: 'ETH', chain: 'ethereum' },
-  { id: 'weth', name: 'WETH', chain: 'polygon' },
-  { id: 'usdc', name: 'USDC', chain: 'ethereum' },
-  { id: 'usdt', name: 'USDT', chain: 'ethereum' },
-  { id: 'dai', name: 'DAI', chain: 'ethereum' },
-  { id: 'link', name: 'LINK', chain: 'ethereum' },
+  { id: 'eth', name: 'ETH', chain: 'ethereum', symbol: 'ETH' },
+  { id: 'weth', name: 'WETH', chain: 'polygon', symbol: 'WETH' },
+  { id: 'usdc', name: 'USDC', chain: 'ethereum', symbol: 'USDC' },
+  { id: 'usdt', name: 'USDT', chain: 'ethereum', symbol: 'USDT' },
+  { id: 'dai', name: 'DAI', chain: 'ethereum', symbol: 'DAI' },
+  { id: 'link', name: 'LINK', chain: 'ethereum', symbol: 'LINK' },
 ];
 
 export const NATIVE_GAS_TOKENS = [
-  { id: 'eth', name: 'ETH (Gas)', chain: 'ethereum' },
-  { id: 'matic', name: 'MATIC (Gas)', chain: 'polygon' },
-  { id: 'avax', name: 'AVAX (Gas)', chain: 'avalanche' },
-  { id: 'bnb', name: 'BNB (Gas)', chain: 'bnb_chain' },
-  { id: 'base', name: 'ETH (Base Gas)', chain: 'base' },
+  { id: 'eth', name: 'ETH (Gas)', chain: 'ethereum', symbol: 'ETH' },
+  { id: 'matic', name: 'MATIC (Gas)', chain: 'polygon', symbol: 'MATIC' },
+  { id: 'avax', name: 'AVAX (Gas)', chain: 'avalanche', symbol: 'AVAX' },
+  { id: 'bnb', name: 'BNB (Gas)', chain: 'bnb_chain', symbol: 'BNB' },
+  { id: 'base', name: 'ETH (Base Gas)', chain: 'base', symbol: 'ETH' },
 ];
 
 export const SOCIAL_PLATFORMS = [
