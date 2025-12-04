@@ -74,8 +74,8 @@ export function RewardsTab() {
     setPoints((prev) => prev - values.points);
     setIsRedeeming(false);
     toast({
-      title: "Redemption Successful",
-      description: `You have redeemed ${values.points} points for ${values.points} Monad tokens.`,
+      title: "Redemption Request Submitted",
+      description: `Your request to redeem ${values.points} points has been submitted. Tokens will be claimable after distribution from the treasury.`,
     });
     redeemForm.reset({ points: 0 });
   }
@@ -126,7 +126,7 @@ export function RewardsTab() {
           <CardHeader>
             <CardTitle>Redeem Points</CardTitle>
             <CardDescription>
-              Exchange your points for Monad tokens.
+              Redeemed points are sent to a temporary smart contract. Tokens will be distributed from the treasury to be claimed.
             </CardDescription>
           </CardHeader>
           <Form {...redeemForm}>
