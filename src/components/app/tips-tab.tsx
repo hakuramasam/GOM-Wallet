@@ -54,7 +54,7 @@ export function TipsTab() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { recipient: "", amount: 0 },
+    defaultValues: { recipient: "", amount: 0, chain: "" },
   });
   
   const amountValue = form.watch("amount");
@@ -84,7 +84,7 @@ export function TipsTab() {
       title: "Tip Sent!",
       description: `Sent ${values.amount} ${nativeToken?.name || 'gas'} to ${values.recipient.slice(0, 6)}...${values.recipient.slice(-4)}. Fees have been sent to the treasury.`,
     });
-    form.reset();
+    form.reset({ recipient: "", amount: 0, chain: "" });
   }
   
   const totalFees = blockchainFee + inAppFee;

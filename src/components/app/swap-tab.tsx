@@ -63,7 +63,7 @@ export function SwapTab() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { fromAmount: 0 },
+    defaultValues: { fromAmount: 0, fromChain: "", fromToken: "", toChain: "", toToken: "" },
   });
 
   const fromAmountValue = form.watch("fromAmount");
@@ -107,7 +107,7 @@ export function SwapTab() {
         NATIVE_GAS_TOKENS.find((t) => t.id === values.toToken)?.name
       }. Fees will be sent to the treasury.`,
     });
-    form.reset();
+    form.reset({ fromAmount: 0, fromChain: "", fromToken: "", toChain: "", toToken: "" });
     setToAmount("0.00");
   }
 

@@ -61,7 +61,10 @@ export function RewardsTab() {
   });
 
   const redeemForm = useForm<z.infer<typeof redeemFormSchema>>({
-    resolver: zodResolver(redeemFormSchema)
+    resolver: zodResolver(redeemFormSchema),
+    defaultValues: {
+        points: 0,
+    }
   });
 
   function onSocialSubmit(values: z.infer<typeof socialFormSchema>) {
@@ -97,7 +100,7 @@ export function RewardsTab() {
         title: "Redemption Successful",
         description: `You have redeemed ${values.points} points for ${values.points} Monad tokens.`
     });
-    redeemForm.reset();
+    redeemForm.reset({ points: 0 });
   }
 
   const copyAddress = () => {

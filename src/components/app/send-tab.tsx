@@ -81,7 +81,7 @@ export function SendTab() {
         ERC20_TOKENS.find((t) => t.id === values.token)?.name
       } to ${values.recipient.slice(0, 6)}...${values.recipient.slice(-4)}. Fees have been sent to the treasury.`,
     });
-    form.reset();
+    form.reset({ recipient: "", amount: 0, chain: "", token: "" });
   }
   
   const totalFees = blockchainFee + inAppFee;
