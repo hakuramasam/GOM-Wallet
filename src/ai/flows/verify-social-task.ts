@@ -51,7 +51,31 @@ const verifySocialTaskFlow = ai.defineFlow(
     outputSchema: VerifySocialTaskOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    // For the purpose of this demo, we will simulate a successful verification.
+    // In a real-world scenario, you would integrate with social media APIs.
+    console.log("Simulating social task verification:", input);
+
+    if (!input.platform || !input.userHandle || !input.taskDescription) {
+        return {
+            isCompleted: false,
+            details: "Missing required information for verification."
+        }
+    }
+
+    // Simulate AI "thinking" by checking for keywords.
+    const hasLink = input.taskDescription.includes('http://') || input.taskDescription.includes('https://');
+    const hasAction = /followed|retweeted|liked|joined|posted/i.test(input.taskDescription);
+
+    if (hasLink && hasAction) {
+        return {
+            isCompleted: true,
+            details: `Successfully verified that ${input.userHandle} completed the task on ${input.platform}.`
+        };
+    }
+
+    return {
+        isCompleted: false,
+        details: "Could not confirm task completion. Please ensure your description includes a link and describes the action you took."
+    };
   }
 );

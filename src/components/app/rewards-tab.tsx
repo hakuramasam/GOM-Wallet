@@ -34,7 +34,6 @@ import { SOCIAL_PLATFORMS } from "@/lib/constants";
 import { Loader2, Sparkles, Copy, Check } from "lucide-react";
 import { handleSocialVerification } from "@/app/actions";
 import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
 
 const socialFormSchema = z.object({
   platform: z.string().min(1, "Please select a platform."),
