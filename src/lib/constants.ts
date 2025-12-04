@@ -6,6 +6,7 @@ export const EVM_CHAINS = [
   { id: 'monad', name: 'Monad' },
   { id: 'arbitrum', name: 'Arbitrum' },
   { id: 'optimism', name: 'Optimism' },
+  { id: 'base', name: 'Base' },
 ];
 
 export const ERC20_TOKENS = [
@@ -22,6 +23,7 @@ export const NATIVE_GAS_TOKENS = [
   { id: 'matic', name: 'MATIC (Gas)', chain: 'polygon' },
   { id: 'avax', name: 'AVAX (Gas)', chain: 'avalanche' },
   { id: 'bnb', name: 'BNB (Gas)', chain: 'bnb_chain' },
+  { id: 'base', name: 'ETH (Base Gas)', chain: 'base' },
 ];
 
 export const SOCIAL_PLATFORMS = [
