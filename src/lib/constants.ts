@@ -33,3 +33,5 @@ export const SOCIAL_PLATFORMS = [
   { id: 'discord', name: 'Discord' },
   { id: 'telegram', name: 'Telegram' },
 ];
+
+export const TREASURY_CONTRACT_ADDRESS = "0xc135E44c256e44B769853D651f777da91f747b4C";

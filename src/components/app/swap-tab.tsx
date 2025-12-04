@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
-import { ArrowDown, Loader2 } from "lucide-react";
+import { ArrowDown, Info, Loader2 } from "lucide-react";
 import React from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,7 +35,15 @@ import {
   EVM_CHAINS,
   ERC20_TOKENS,
   NATIVE_GAS_TOKENS,
+  TREASURY_CONTRACT_ADDRESS,
 } from "@/lib/constants";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Separator } from "@/components/ui/separator";
 
 const formSchema = z.object({
   fromAmount: z.coerce.number().positive("Amount must be positive."),
@@ -49,6 +57,9 @@ export function SwapTab() {
   const { toast } = useToast();
   const [isSwapping, setIsSwapping] = React.useState(false);
   const [toAmount, setToAmount] = React.useState("0.00");
+  const [blockchainFee, setBlockchainFee] = React.useState(0);
+  const [platformFee, setPlatformFee] = React.useState(0);
+  const [inAppFee, setInAppFee] = React.useState(0);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,10 +70,28 @@ export function SwapTab() {
 
   React.useEffect(() => {
     if (fromAmountValue > 0) {
-      // Simulate price calculation
-      setToAmount((fromAmountValue * 0.995).toFixed(5));
+      // Simulate fee calculation
+      const networkFee = fromAmountValue * 0.001; // Example: 0.1% network fee
+      const serviceFee = fromAmountValue * 0.0015; // Example: 0.15% service platform fee
+
+      const appFee =
+        networkFee * 0.001 + // 0.1% of Blockchain Network Fee
+        serviceFee * 0.001 + // 0.1% of service platforms Fee
+        fromAmountValue * 0.00005; // 0.005% of total swapped values
+
+      const totalFee = networkFee + serviceFee + appFee;
+      
+      setBlockchainFee(networkFee);
+      setPlatformFee(serviceFee);
+      setInAppFee(appFee);
+      
+      const receivedAmount = fromAmountValue - totalFee;
+      setToAmount(receivedAmount > 0 ? receivedAmount.toFixed(5) : "0.00");
     } else {
       setToAmount("0.00");
+      setBlockchainFee(0);
+      setPlatformFee(0);
+      setInAppFee(0);
     }
   }, [fromAmountValue]);
 
@@ -74,18 +103,22 @@ export function SwapTab() {
       title: "Swap Submitted",
       description: `Swapping ${values.fromAmount} ${
         ERC20_TOKENS.find((t) => t.id === values.fromToken)?.name
-      } for ${NATIVE_GAS_TOKENS.find((t) => t.id === values.toToken)?.name}.`,
+      } for an estimated ${toAmount} ${
+        NATIVE_GAS_TOKENS.find((t) => t.id === values.toToken)?.name
+      }. Fees will be sent to the treasury.`,
     });
     form.reset();
     setToAmount("0.00");
   }
+
+  const totalFees = blockchainFee + platformFee + inAppFee;
 
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
         <CardTitle>Token Swap</CardTitle>
         <CardDescription>
-          Swap any ERC20 token to native gas tokens across EVM chains.
+          Swap any ERC20 token to native gas tokens across EVM chains. Fees are sent to our treasury: <span className="text-xs font-mono">{TREASURY_CONTRACT_ADDRESS}</span>
         </CardDescription>
       </CardHeader>
       <Form {...form}>
@@ -240,9 +273,47 @@ export function SwapTab() {
                 />
               </div>
             </div>
+
+            {fromAmountValue > 0 && (
+              <Card className="text-sm bg-muted/20">
+                <CardContent className="p-4 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Network Fee</span>
+                    <span>{blockchainFee.toFixed(6)}</span>
+                  </div>
+                   <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Platform Fee</span>
+                    <span>{platformFee.toFixed(6)}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 text-muted-foreground">
+                      <span>In-app Fee</span>
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger>
+                            <Info className="w-3 h-3" />
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p className="max-w-xs text-pretty">
+                              0.1% of Network Fee + 0.1% of Platform Fee + 0.005% of swap value.
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    </div>
+                    <span>{inAppFee.toFixed(6)}</span>
+                  </div>
+                  <Separator />
+                  <div className="flex items-center justify-between font-medium">
+                    <span className="text-muted-foreground">Total Fees</span>
+                    <span>{totalFees.toFixed(6)}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full" disabled={isSwapping}>
+            <Button type="submit" className="w-full" disabled={isSwapping || !(fromAmountValue > 0)}>
               {isSwapping && (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
               )}
